@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<DataForm xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+          xmlns="http://www.enova.pl/schema/form.xsd"
+          xsi:schemaLocation="http://www.enova.pl/schema/ http://www.enova.pl/schema/form.xsd"
+          RightName="Page:OpisPage"
+          Priority="100000"
+          DataType="Soneta.Workflow.Dms.BasicDocument,Soneta.Workflow">
+  <Page Name="BasicDocument2" CaptionHtml="BasicDocument2" DataContext="{new BasicDocument2}" Visibility="{new BasicDocument2.IsVisible}">
+
+    <Row>
+      <Field CaptionHtml="Data wpływu" EditValue="{Basic.DbTuple.DataWplywu}" />
+    </Row>
+    <Row>
+      <Field CaptionHtml="Data faktury" EditValue="{Basic.DbTuple.DataFaktury}" />
+    </Row>
+    <Row>
+      <Field CaptionHtml="Numer faktury" EditValue="{Basic.DbTuple.NumerFaktury}" />
+    </Row>
+    <Row>
+      <Field CaptionHtml="Kontrahent" EditValue="{Basic.DbTuple.Kontrahent}" />
+    </Row>
+
+      <Row>
+      <Field CaptionHtml="Wartość brutto" EditValue="{Basic.DbTuple.WartoscBrutto}" />
+      </Row>
+
+    <Row>
+      <Field CaptionHtml="Rodzaj faktury" EditValue="{TypDokumentuKosztowego}" />
+    </Row>
+
+    <Row>
+      <Field CaptionHtml="Sposób zapłaty" EditValue="{Basic.DbTuple.SposobZaplaty}" />
+      <Field CaptionHtml="Termin" EditValue="{Basic.DbTuple.TerminKontrahenta}" Width="5" />
+      <Field CaptionHtml="" EditValue="{Basic.DbTuple.DataKontrahenta}" />
+    </Row>
+
+    <Group>
+      <Label CaptionHtml="Hello BasicDocs !!!"/>
+    </Group>
+  </Page>
+</DataForm>

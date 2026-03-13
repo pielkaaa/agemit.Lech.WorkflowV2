@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<DataForm xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+          xmlns="http://www.enova.pl/schema/form.xsd"
+          RightName="Page:KSeFZakupPage"
+          Priority="45"
+          DataType="Soneta.Handel.DokumentHandlowy,Soneta.Handel">
+  <Page Name="KSeFZakupPage" CaptionHtml="KSeF" DataContext="{new KSeFZakupExt}" Visibility="{IsVisible}">
+    <Row>
+      <Field CaptionHtml="Rodzaj operacji" Width="35" LabelWidth="13" EditValue="{RodzajOperacji}" IsReadOnly="true" />
+      <Field CaptionHtml="Definicja komunikatu" Width="35" LabelWidth="18" EditValue="{DefinicjaKomunikatu}" IsReadOnly="true" />
+      <Field CaptionHtml="Numer KSeF" Width="37" LabelWidth="10" EditValue="{NumerKsef}" IsReadOnly="true" />
+    </Row>
+    <Row>
+      <Field CaptionHtml="Data KSeF" Width="20" LabelWidth="13" EditValue="{DataKSeF}" IsReadOnly="true" />
+      <Field CaptionHtml="Status" Width="20" LabelWidth="10" EditValue="{StatusKSeF}" IsReadOnly="true" />
+      <Field CaptionHtml="Numer FVZ" Width="30" LabelWidth="10" EditValue="{NumerFVZ}" IsReadOnly="true" />
+    </Row>
+    <Field CaptionHtml="Plik KSeF" Width="50" LabelWidth="13" EditValue="{PlikKSeF}" IsReadOnly="true" />
+    <Field CaptionHtml="" Width="*" Height="*" EditValue="{XmlKSeF}" IsReadOnly="true" />
+  </Page>
+</DataForm>

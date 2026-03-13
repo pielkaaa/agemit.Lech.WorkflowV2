@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<DataForm Contexts="License.All"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+          xmlns="http://www.enova.pl/schema/form.xsd"
+          xsi:schemaLocation="http://www.enova.pl/schema/ http://www.enova.pl/schema/form.xsd">
+
+  <Flow Name="FilterPanel">
+    <Field CaptionHtml="Definicja" Width="16" EditValue="{WidokPZViewInfo+WParams.Definicja}" />
+    <Field CaptionHtml="Okres" Width="22" EditValue="{WidokPZViewInfo+WParams.OkresFT}" />
+    <Field CaptionHtml="Kontrahent" Width="18" EditValue="{WidokPZViewInfo+WParams.Kontrahent2}" />
+  </Flow>
+  <Grid Name="List">
+
+    <Field CaptionHtml="Zatwierdzony" Width="6" EditValue="{Zatwierdzony}" Footer="None" />
+    <Field CaptionHtml="Definicja1" Width="15" EditValue="{Definicja}" Footer="None" />
+    <Field CaptionHtml="Numer" Width="15" EditValue="{Numer}" Footer="None" />
+    <Field CaptionHtml="Data" Width="28" EditValue="{Data}" Footer="None" />
+    <Field CaptionHtml="Kontrahent" Width="28" EditValue="{Kontrahent}" Footer="None" />
+    <Field CaptionHtml="Netto" Width="28" EditValue="{Suma.Netto}" Footer="None" />
+    <Field CaptionHtml="Wartość/B" Width="28" EditValue="{BruttoCy}" Footer="None" />
+    <Field CaptionHtml="Netto" Width="28" EditValue="{Suma.VAT}" Footer="None" />
+  </Grid>
+
+</DataForm>

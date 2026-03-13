@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<DataForm xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+          xmlns="http://www.enova.pl/schema/form.xsd"
+          RightName="Page:WorkflowSettingsPage"
+          Priority="100000"
+          DataType="WorkflowSettings">
+  <Page Name="WorkflowSettingsPage" CaptionHtml="Agemit\Ustawienia dodatków\Workflow" DataContext="{new WorkflowSettings}">
+    <Group CaptionHtml="Workflow">
+      <Field CaptionHtml="Typy dokumentów kosztowych dla faktury workflow" EditValue="{TypyDokumentKosztowychDlaFakturyWorkflow}" Width="100" />
+    </Group>
+  </Page>
+</DataForm>

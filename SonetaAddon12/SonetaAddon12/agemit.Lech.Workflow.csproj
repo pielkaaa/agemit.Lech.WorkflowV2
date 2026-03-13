@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Soneta.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(SonetaTargetFramework)</TargetFramework>
+    <AssemblyVersion>2512.5.6.1000</AssemblyVersion>
+    <FileVersion>2512.5.6.1000</FileVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Workers\_active\GenerujPK\GenerowaniePkNaPodstawieKaucji.cs" />
+    <Compile Remove="Workers\_active\GenerujPK\Worker.cs" />
+    <Compile Remove="Workers\_passive\DbTupleRel\EwidencjaZbozowaProxyWorker.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Update="Soneta.Products.Modules" Version="2512.5.6" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Remove="Workers\MyWorker1WorkerParams.Ogolne.pageform.xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Soneta.Handel.UI">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Soneta\enova365 2512.5.6\Soneta.Handel.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="Soneta.Ksiega.UI">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Soneta\enova365 2512.5.6\Soneta.Ksiega.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="Soneta.Workflow">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Soneta\enova365 2512.5.6\Soneta.Workflow.dll</HintPath>
+    </Reference>
+    <Reference Include="Soneta.Workflow.Forms">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Soneta\enova365 2512.5.6\Soneta.Workflow.Forms.dll</HintPath>
+    </Reference>
+    <Reference Include="Soneta.Workflow.UI">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Soneta\enova365 2512.5.6\Soneta.Workflow.UI.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+</Project>

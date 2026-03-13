@@ -1,0 +1,184 @@
+<?xml version="1.0"?>
+
+<DataForm xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+          xmlns="http://www.enova.pl/schema/form.xsd"
+          RightName="Page:FakturaZakupuPage"
+          Priority="1"
+          DataType="Soneta.Workflow.Dms.BasicDocument,Soneta.Workflow">
+  <Page Name="FakturaZakupuPage" CaptionHtml="Faktura zakupu" DataContext="{new FakturaZakupuExt}" Visibility="{new FakturaZakupuExt.IsVisible}">
+    <Group>
+      <Row>
+        <Field CaptionHtml="Proces zakończony" EditValue="{Basic.DbTuple.Fields.ProcesZakonczony}" IsReadOnly="true" Visibility="{new FakturaZakupuExt.IsVisibleProcesZakonczony}" Width="6" OuterWidth="25" />
+      </Row>
+      <Row>
+        <Field CaptionHtml="Typ Dokumentu Kosztowego" EditValue="{TypDokumentuKosztowego}" Width="30" />
+      </Row>
+
+      <Row>
+        <Field CaptionHtml="Korekta" EditValue="{Basic.DbTuple.Korekta}" Width="6" OuterWidth="25" />
+      </Row>
+      <Row>
+        <Field CaptionHtml="Korekta do" Visibility="{new FakturaZakupuExt.IsVisibleDokumentDMS}" EditValue="{FakturyDMS}" Width="30" OuterWidth="47"  />
+      </Row>
+    </Group>
+
+    <Group Caption="Faktura końcowa">
+      <Row>
+        <Field CaptionHtml="Faktura końcowa" EditValue="{Basic.DbTuple.Koncowa}" Width="6" OuterWidth="25" />
+      </Row>
+      <Row>
+        <Field CaptionHtml="Faktura zaliczkowa" Visibility="{new FakturaZakupuExt.IsVisibleKoncowa}" EditValue="{FakturaZaliczkowaDMS}" Width="30" OuterWidth="47"  />
+      </Row>
+    </Group>
+
+    <Group>
+      <Field CaptionHtml="Numer Dokumentu" EditValue="{Basic.DbTuple.NumerDokumentu}" Width="30"/>
+      <Row>
+        <Field CaptionHtml="Kontrahent" EditValue="{Basic.BusinessEntity}" Width="30" />
+        <Command CaptionHtml="Status w bazie VAT MF" MethodName="DaneZMF" Width="14" Visibility="{new FakturaZakupuExt.IsVisibleDaneZMF}"/>
+      </Row>
+      <Field CaptionHtml="Rachunek" EditValue="{RachunekPodmiotu}" Width="44" Visibility="{IsVisibleRachunekPodmiotu}"/>
+      <Row>
+        <Field CaptionHtml="Odpowiedzialny" EditValue="{Odpowiedzialny}" Width="30" />
+
+      </Row>
+      <Field CaptionHtml="Opis księgowy" EditValue="{Basic.DbTuple.Fields.Opis}" Width="60"/>
+
+      <Field CaptionHtml="Data wystawienia dokumentu" EditValue="{Basic.DateOfDocument}" />
+      <Field CaptionHtml="Data wpływu" EditValue="{Basic.Date}" />
+      <Field CaptionHtml="Data dostawy" EditValue="{Basic.DbTuple.Fields.DataDostawy}" />
+      <Row>
+        <Field CaptionHtml="Termin" EditValue="{Basic.DbTuple.TerminKontrahenta}" Width="5" />
+        <Field CaptionHtml="" EditValue="{Basic.DbTuple.DataKontrahenta}" />
+        <Field CaptionHtml="Dział inwestycyjny" EditValue="{Basic.DbTuple.DzialInwestycyjny}" Width="6" OuterWidth="30" Visibility="{new FakturaZakupuExt.IsVisibleDzialInwestycyjny}"/>
+
+      </Row>
+    </Group>
+    <Group Caption="Sposób zapłaty">
+      <Row>
+        <Field CaptionHtml="Sposób zapłaty" EditValue="{SposobZaplaty}" />
+      </Row>
+    </Group>
+    <Group Caption="VAT">
+      <Row>
+        <Row Visibility="{IsVisibleVAT}">
+          <Field CaptionHtml="Netto" EditValue="{Basic.DbTuple.KwotaNetto}" Width="15" OuterWidth="24" IsReadOnly="true" />
+          <Field CaptionHtml="Vat" EditValue="{Basic.DbTuple.KwotaVat}" Width="15" OuterWidth="24" IsReadOnly="true"/>
+          <Field CaptionHtml="Brutto" EditValue="{Basic.DbTuple.KwotaBrutto}" Width="15" OuterWidth="25" IsReadOnly="true"/>
+        </Row>
+        <Row Visibility="{IsVisibleNieDoOdliczenia}">
+          <Field CaptionHtml="Wartość" EditValue="{Basic.DbTuple.Wartosc}" Width="17" OuterWidth="40"/>
+        </Row>
+        <Field CaptionHtml="Nie podlega VAT" EditValue="{Basic.DbTuple.NieDoOdliczenia}" Width="6" OuterWidth="30" />
+      </Row>
+    </Group>
+
+    <Group Visibility="{IsVisibleVAT}">
+      <Grid Height="5" EditValue="{ElementyVat}" ResourceName="ElementyVat" EditInPlace="true" NewInPlace="true" SelectedValue="{SelectedValue}" FocusedValue="{FocusedValue}" Width="*"   >
+        <Field CaptionHtml="Stawka" EditValue="{Host}" />
+        <Field CaptionHtml="Netto" EditValue="{Workers.DokumentPZExt.Netto}" />
+        <Field CaptionHtml="Vat" EditValue="{Workers.DokumentPZExt.Vat}" />
+        <Field CaptionHtml="Brutto" EditValue="{Workers.DokumentPZExt.Brutto}" />
+        <Field CaptionHtml="Odliczenia" EditValue="{Features.Odliczenia}" />
+        <Field CaptionHtml="Rodzaj" EditValue="{Features.Rodzaj}" />
+        <Field CaptionHtml="Grupa" EditValue="{Features.Grupa}" />
+        <Field CaptionHtml="NKUP" EditValue="{Features.NKUP}"/>
+        <Field CaptionHtml="NrPojazdu" EditValue="{Features.NrPojazdu}" />
+      </Grid>
+    </Group>
+
+    <Group Caption="Kaucyjna">
+      <Field CaptionHtml="Kaucyjna" EditValue="{Basic.DbTuple.Fields.Kaucyjna}" Width="6" OuterWidth="20" Visibility="{new FakturaZakupuExt.IsVisibleKaucyjna}"/>
+      <Group Caption="Kaucje" Visibility="{new FakturaZakupuExt.IsVisiblePolaKaucyjna}">
+        <Row>
+          <Field CaptionHtml="Termin Kaucji" EditValue="{Basic.DbTuple.Fields.TerminKaucji}" />
+          <Field CaptionHtml="Wysokość Kaucji" EditValue="{Basic.DbTuple.Fields.WysokoscKaucji}" />
+        </Row>
+        <Row>
+          <Field CaptionHtml="Termin Kaucji 2" EditValue="{Basic.DbTuple.Fields.TerminKaucji2}" />
+          <Field CaptionHtml="Wysokość Kaucji 2" EditValue="{Basic.DbTuple.Fields.WysokoscKaucji2}" />
+        </Row>
+      </Group>
+    </Group>
+
+    <Group Caption="FS_PK">
+      <Row>
+        <Command CaptionHtml="Utwórz FS" MethodName="UtworzFS"  Width="8"/>
+        <Field CaptionHtml="Faktura sprzedaży" EditValue="{Basic.DbTuple.Fields.DokFS}"  Width="32" OuterWidth="50" />
+        <Command CaptionHtml="Zatwierdź FS" MethodName="ZatwierdzFS" Visibility="{IsVisibleZatwierdzFS}" Width="8"/>
+      </Row>
+
+      <Row>
+        <Command CaptionHtml="Utwórz PK" MethodName="GenerujPKWrk" Visibility="{new FakturaZakupuExt.IsVisiblePolaKaucyjna}"  Width="8"/>
+        <Field CaptionHtml="Dokument PK" EditValue="{Basic.DbTuple.Fields.DokPK}" Visibility="{new FakturaZakupuExt.IsVisiblePolaKaucyjna}" Width="32" OuterWidth="50" />
+      </Row>
+    </Group>
+
+    <Group Caption="Kierownicy">
+      <Command CaptionHtml="Dodaj Kierowników" MethodName="DodajKierownika" Width="10"/>
+      <Grid Height="5"  EditValue="{Kierownicy}" ResourceName="Kierownicy" Width="100" EditInPlace="true" NewInPlace="false" >
+        <Field CaptionHtml="Kierownik" EditValue="{Workers.KierownicyProxy.KierownicyHost}" />
+      </Grid>
+
+      <Field Width="120" Visibility="false" CaptionHtml="Kierownik" EditValue="{Basic.Features.Kiery}" />
+      <Command CaptionHtml="Dodaj MPK" Visibility="false" MethodName="DodajMPK" Width="10"/>
+      <Grid Height="5" Visibility="false" EditValue="{MPK}" ResourceName="MPK" EditInPlace="true" NewInPlace="false" >
+        <Field CaptionHtml="MPK" EditValue="{Workers.MPKProxy.MPKHost}" />
+        <Field CaptionHtml="Kwota" EditValue="{Features.Brutto}" />
+        <Field CaptionHtml="Konto" EditValue="{Features.Konto}" />
+        <Field CaptionHtml="Koszty Rodzajowe" EditValue="{Features.KosztyRodzajowe}" />
+        <Field CaptionHtml="Pojazdy służbowe" EditValue="{Features.PojazdySluzbowe}" />
+      </Grid>
+    </Group>
+
+    <Group Caption="Budżet">
+      <Command CaptionHtml="Dodaj budżet" MethodName="DodajBudzet" Width="10"/>
+      <Grid Height="5"  EditValue="{Budzet}" ResourceName="Budzet" Width="100" EditInPlace="true" NewInPlace="false" >
+        <Field CaptionHtml="Budżet" EditValue="{Workers.BudzetProxy.BudzetHost}" />
+        <Field CaptionHtml="Pozycja budżetu" EditValue="{Features.PozycjaBudzetu}" />
+        <Field CaptionHtml="Pozycja budżetu" Visibility="false" EditValue="{Features.Features.ProjektBudzetu}" />
+        <Field CaptionHtml="Kwota" EditValue="{Features.KwotaBudzetu}" />
+      </Grid>
+    </Group>
+
+    <Group Caption="FZ">
+      <Row>
+        <Command CaptionHtml="Dodaj FZ" MethodName="DodajZakup" Width="8"/>
+
+        <Field CaptionHtml="Faktura zakupu" EditValue="{Basic.DbTuple.Fields.DokumentZakupuF}" Width="30" OuterWidth="45" />
+        <Command CaptionHtml="Dodaj budżet do zakupu" MethodName="DodajDoZakupu" Visibility="{IsVisibleDodajDoZakupu}"  Width="15"/>
+      </Row>
+
+      <Row>
+        <Command CaptionHtml="Utwórz zakup" MethodName="UtworzZakup" Visibility="{IsVisibleUtworzZakup}" Width="8"/>
+        <Field CaptionHtml="Zakup" EditValue="{Zakup}" IsReadOnly="True" Width="30" OuterWidth="45" />
+        <Command CaptionHtml="Zatwierdź zakup" MethodName="ZatwierdzZakup" Visibility="{IsVisibleZatwierdzZakup}" Width="8"/>
+        <Command CaptionHtml="Podepnij zakup" MethodName="PodepnijZakup" Visibility="{IsVisiblePodepnijZakup}" Width="8"/>
+      </Row>
+
+      <Row>
+        <Command CaptionHtml="Utwórz ewidencję" MethodName="UtworzEwidencje" Visibility="{IsVisibleUtworzEwidencje}" Width="8"/>
+        <Field CaptionHtml="Ewidencja" EditValue="{Ewidencja}" IsReadOnly="True" Width="30" OuterWidth="45" />
+      </Row>
+    </Group>
+
+    <Row>
+      <Group CaptionHtml="Opis dokumentu">
+        <Field CaptionHtml="" EditValue="{Task.Info}" Height="6" Width="110"/>
+        <Group CaptionHtml="Metryka">
+          <Field CaptionHtml="" EditValue="{Metryka}" Height="6" Width="110"/>
+        </Group>
+      </Group>
+    </Row>
+
+    <Group Visibility="{IsVisiblePodglad}">
+      <Include IsReadOnly="false" DataContext="{}" Source="KSeFPodglad.form.xml">
+        <Group CaptionHtml="Podgląd" Visibility="{new KSeFPodgladExtender.IsVisible()}" IsReadOnly="true">
+          <Html Width="*" Height="*" EditValue="{new KSeFPodgladExtender.HtmlVisualization}" />
+        </Group>
+      </Include>
+    </Group>
+
+  </Page>
+</DataForm>

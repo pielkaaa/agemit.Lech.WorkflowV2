@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<DataForm Contexts="License.All"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+          xmlns="http://www.enova.pl/schema/form.xsd"
+          xsi:schemaLocation="http://www.enova.pl/schema/ http://www.enova.pl/schema/form.xsd">
+  <Flow Name="FilterPanel">
+  </Flow>
+
+  <Grid Name="List" IsToolbarVisible="false">
+    <Field CaptionHtml="Numer" Width="100" EditValue="{Numer}" />
+    <Field CaptionHtml="Kod" Width="100" EditValue="{Kod}" />
+    <Field CaptionHtml="Kontrahent" Width="100" EditValue="{Kontrahent}" />
+  </Grid>
+</DataForm>
